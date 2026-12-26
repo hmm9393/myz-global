@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MYZ Global - International property marketplace">
+<title>MYZ Global | Property Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#202b3c}
+header{background:#102b46;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;color:#f5bd55}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(120deg,#102b46,#205779);color:white}
+.hero h1{font-size:34px;margin:0 0 15px}
+.hero p{font-size:17px}
+.container{max-width:1000px;margin:30px auto;padding:15px}
+.panel{background:white;padding:25px;border-radius:12px;margin-bottom:22px;box-shadow:0 3px 15px #0000000c}
+h2{color:#173c59}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccd3dc;border-radius:7px;font-size:15px}
+button{background:#e5a83b;color:#172d42;border:0;padding:13px 22px;border-radius:7px;font-weight:bold;cursor:pointer}
+button:hover{background:#f2bd5e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.feature{background:#f3f6f8;padding:20px;border-radius:9px}
+footer{text-align:center;background:#102b46;color:#ddd;padding:25px;font-size:13px}
+footer a{color:#f5bd55;margin:8px}
+.small{font-size:12px;color:#778}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MYZ GLOBAL</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#search">Search</a>
+<a href="#post">Post an Ad</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Find Your Property Worldwide</h1>
+<p>Buy, Sell, Rent and Discover Properties Around the World</p>
+<button onclick="document.getElementById('post').scrollIntoView({behavior:'smooth'})">Post Your Property</button>
+</section>
+
+<main class="container">
+
+<section class="panel">
+<h2>Welcome to MYZ Global</h2>
+<p>Discover property opportunities around the world. Connect with buyers, sellers, landlords and tenants through one international marketplace.</p>
+<div class="grid">
+<div class="feature">🏠<h3>Buy Property</h3><p>Find houses and apartments for sale.</p></div>
+<div class="feature">🔑<h3>Rent Property</h3><p>Discover rental opportunities.</p></div>
+<div class="feature">🌍<h3>Worldwide Search</h3><p>Explore properties in different countries.</p></div>
+</div>
+</section>
+
+<section class="panel" id="search">
+<h2>Search Properties</h2>
+<form id="searchForm">
+<input id="searchCountry" placeholder="Country">
+<input id="searchCity" placeholder="City">
+<select id="searchType">
+<option value="">All property types</option>
+<option>Apartment</option>
+<option>House</option>
+<option>Land</option>
+<option>Commercial</option>
+<option>Villa</option>
+</select>
+<button type="submit">Search</button>
+</form>
+<div id="results"><p class="small">Property listings will appear here.</p></div>
+</section>
+
+<section class="panel" id="post">
+<h2>Post Your Property</h2>
+<p>Listing fee: <strong>$1 per advertisement</strong></p>
+<form id="listingForm">
+<label>Property title</label>
+<input id="title" required placeholder="Example: Modern Apartment">
+
+<label>Property type</label>
+<select id="type" required>
+<option value="">Select type</option>
+<option>Apartment</option>
+<option>House</option>
+<option>Land</option>
+<option>Commercial</option>
+<option>Villa</option>
+</select>
+
+<label>Transaction</label>
+<select id="transaction" required>
+<option value="">Select transaction</option>
+<option>Sale</option>
+<option>Rent</option>
+<option>Mortgage</option>
+</select>
+
+<label>Country</label>
+<input id="country" required placeholder="Country">
+
+<label>City</label>
+<input id="city" required placeholder="City">
+
+<label>Price (USD)</label>
+<input id="price" type="number" min="0" placeholder="Price">
+
+<label>Description</label>
+<textarea id="description" rows="4" placeholder="Describe your property"></textarea>
+
+<label>WhatsApp number</label>
+<input id="whatsapp" placeholder="International number">
+
+<label>Telegram username</label>
+<input id="telegram" placeholder="@username">
+
+<button type="submit">Continue to Payment</button>
+<p class="small">Your advertisement will be submitted for review after payment verification.</p>
+</form>
+<div id="formMessage" role="status"></div>
+</section>
+
+<section class="panel" id="contact">
+<h2>Contact MYZ Global</h2>
+<p>For assistance and information about advertising, contact our team.</p>
+<p>WhatsApp and Telegram contact links will be added here.</p>
+</section>
+
+</main>
+
+<footer>
+<p>MYZ Global | International Property Marketplace</p>
+<p>Buy • Sell • Rent • Discover</p>
+<p>© 2026 MYZ Global. All rights reserved.</p>
+</footer>
+
+<script>
+const API = "https://myz-global-api.hmm9393.workers.dev";
+
+document.getElementById("listingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  document.getElementById("formMessage").textContent =
+    "The listing form is ready. Secure API and payment integration is the next step.";
+});
+
+document.getElementById("searchForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  document.getElementById("results").textContent =
+    "Search service will be activated after API integration.";
+});
+</script>
+
+</body>
+</html>
